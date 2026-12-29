@@ -1,0 +1,19 @@
+name: Build EMISSIVE
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: |
+          unzip -oq EMISSIVE-main.zip
+          unzip -oq EMISSIVE-core.zip -d coreSubProjects
+      - run: chmod +x gradlew && ./gradlew fabric:build -PmcVer=1.21.11 --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EMISSIVE-jar
+          path: fabric/build/libs/*.jar
